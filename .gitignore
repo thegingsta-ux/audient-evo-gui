@@ -14,3 +14,5 @@ __pycache__/
 # Personal audio presets (keep the presets folder, ignore personal files)
 presets/*.json
 !presets/.gitkeep
+!presets/Default_EVO4.json
+!presets/Default_EVO8.json

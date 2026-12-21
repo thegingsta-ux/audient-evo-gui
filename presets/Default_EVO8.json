@@ -1,0 +1,42 @@
+{
+    "device": "evo8",
+    "link_1_2": false,
+    "link_3_4": false,
+    "inputs": {
+        "input1": {
+            "gain": 24,
+            "phantom": false,
+            "mute": false
+        },
+        "input2": {
+            "gain": 24,
+            "phantom": false,
+            "mute": false
+        },
+        "input3": {
+            "gain": 24,
+            "phantom": false,
+            "mute": false
+        },
+        "input4": {
+            "gain": 24,
+            "phantom": false,
+            "mute": false
+        }
+    },
+    "loopback": {
+        "mics": {
+            "1": 0,
+            "2": -60,
+            "3": -60,
+            "4": -60
+        },
+        "daw": -12
+    },
+    "master": {
+        "monitor": 50,
+        "volume": -20,
+        "volume_3_4": -20,
+        "mute": false
+    }
+}
