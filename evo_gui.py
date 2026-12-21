@@ -571,8 +571,57 @@ class EvoControlApp(ctk.CTk):
             self.ctrl.set_mute("output", self.out_mute_var.get())
 
     def sync_from_hardware(self, force=False):
-        if not self.connected:
+        # Skip live hardware checks while in offline Demo mode
+        if any(flag in sys.argv for flag in ("--demo-evo4", "--demo-evo8")):
             return
+
+        dev_exists = os.path.exists(self.spec.dev_path)
+
+        # 1. Handle USB disconnection cleanly
+        if not dev_exists:
+            if self.connected:
+                self.connected = False
+                self.ctrl = None
+                self.prev_hw = {}
+                self.conn_label.configure(
+                    text=f"● Disconnected ({self.spec.display_name})",
+                    text_color="#ff5555",
+                )
+                self.status_label.configure(
+                    text="Device unplugged — waiting for reconnect...",
+                    text_color="#f39c12",
+                )
+                # Stop audio meter stream cleanly so it can restart on reconnect
+                if self.audio_stream is not None:
+                    try:
+                        self.audio_stream.stop()
+                        self.audio_stream.close()
+                    except Exception:
+                        pass
+                    self.audio_stream = None
+                    self.peaks_db = [-60.0] * (self.spec.num_inputs + 2)
+            return
+
+        # 2. Handle USB reconnection automatically
+        if not self.connected and dev_exists:
+            try:
+                self.ctrl = EVOController(self.spec)
+                self.ctrl.get_volume(0)
+                self.connected = True
+                force = True
+                self.conn_label.configure(
+                    text=f"● Connected ({self.spec.display_name})",
+                    text_color="#2ecc71",
+                )
+                self.status_label.configure(
+                    text=f"Reconnected to {self.spec.display_name}",
+                    text_color="#2ecc71",
+                )
+                # Give PipeWire 1 second to register the audio device, then restart meters
+                self.after(1000, self.start_audio_metering)
+            except Exception:
+                return
+
         if not force and (time.time() - self.last_user_interaction < 1.0):
             return
 
@@ -607,18 +656,18 @@ class EvoControlApp(ctk.CTk):
                             self.ctrl.set_gain(ta, float(inputs_now[tb]["g"]))
                             self.ctrl.set_mute(ta, inputs_now[tb]["m"])
 
-            # Highlight active LED pill if physical dial/button changed a parameter
-            for i in range(1, self.spec.num_inputs + 1):
-                t = f"input{i}"
-                if inputs_now[t] != self.prev_hw.get(t):
-                    self.select_target(t)
-                    break
-            else:
-                if (vol1, vol2, mon, out_mute) != (
-                    self.prev_hw.get("vol1"), self.prev_hw.get("vol2"),
-                    self.prev_hw.get("mon"), self.prev_hw.get("out_mute"),
-                ):
-                    self.select_target("volume")
+                # Highlight active LED pill if physical dial/button changed a parameter
+                for i in range(1, self.spec.num_inputs + 1):
+                    t = f"input{i}"
+                    if inputs_now[t] != self.prev_hw.get(t):
+                        self.select_target(t)
+                        break
+                else:
+                    if (vol1, vol2, mon, out_mute) != (
+                        self.prev_hw.get("vol1"), self.prev_hw.get("vol2"),
+                        self.prev_hw.get("mon"), self.prev_hw.get("out_mute"),
+                    ):
+                        self.select_target("volume")
 
             self.prev_hw = {"vol1": vol1, "vol2": vol2, "mon": mon, "out_mute": out_mute, **inputs_now}
 
@@ -646,8 +695,13 @@ class EvoControlApp(ctk.CTk):
                 w["phantom_var"].set(st["p"])
                 w["mute_var"].set(st["m"])
 
-        except Exception as e:
-            self.status_label.configure(text=f"Sync error: {e}", text_color="#ff5555")
+        except Exception:
+            # Suppress transient read errors during mid-unplug
+            pass
+
+    def poll_hardware(self):
+        self.sync_from_hardware(force=False)
+        self.after(300, self.poll_hardware)
 
     def start_audio_metering(self):
         """Opens a non-blocking capture stream to read live input and loopback output peaks."""
@@ -706,12 +760,7 @@ class EvoControlApp(ctk.CTk):
         style_bar(self.out_meter_l, None, self.peaks_db[out_l_idx])
         style_bar(self.out_meter_r, self.out_meter_label, self.peaks_db[out_r_idx])
         self.out_meter_label.configure(text="-inf dB" if out_max <= -59.5 else f"{out_max:.1f} dB")
-
         self.after(50, self.update_meters)
-
-    def poll_hardware(self):
-        self.sync_from_hardware(force=False)
-        self.after(300, self.poll_hardware)
 
     def save_preset(self):
         preset_dir = os.path.expanduser("~/evo-gui/presets")
