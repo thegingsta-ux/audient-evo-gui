@@ -12,7 +12,7 @@ A lightweight, dark-mode desktop mixer and preamp controller for **Audient EVO 4
 - **Custom `.json` Presets** with dedicated `Load Default` support per device
 
 ## Prerequisites
-This GUI uses the kernel module and `EVOController` backend from **vanzaho/audient-evo-py** on GitHub (`https://github.com`). Make sure you have installed its kernel module (`kmod/install.sh`) and added your user to the `audio` group first so `/dev/evo4` or `/dev/evo8` is accessible.
+This GUI uses the kernel module and `EVOController` backend from **vanzaho/audient-evo-py** on GitHub (`https://github.com/vanzaho/audient-evo-py`). Make sure you have installed its kernel module (`kmod/install.sh`) and added your user to the `audio` group first so `/dev/evo4` or `/dev/evo8` is accessible.
 
 ## Installation
 ```bash

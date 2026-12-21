@@ -16,7 +16,7 @@ python3 -m venv "$SCRIPT_DIR/venv"
 if [ -d "$HOME/audient-evo-py" ]; then
     "$SCRIPT_DIR/venv/bin/pip" install "$HOME/audient-evo-py"
 else
-    "$SCRIPT_DIR/venv/bin/pip" install git+https://github.com
+    "$SCRIPT_DIR/venv/bin/pip" install git+https://github.com/vanzaho/audient-evo-py.git
 fi
 
 mkdir -p "$SCRIPT_DIR/presets"
