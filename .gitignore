@@ -1,0 +1,16 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Local archive / backup folders
+Archive/
+archive/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Personal audio presets (keep the presets folder, ignore personal files)
+presets/*.json
+!presets/.gitkeep
