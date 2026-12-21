@@ -16,7 +16,7 @@ This GUI uses the kernel module and `EVOController` backend from **vanzaho/audie
 
 ## Installation
 ```bash
-git clone https://github.com<your-github-username>/audient-evo-gui.git
+git clone https://github.com/thegingsta-ux/audient-evo-gui.git
 cd audient-evo-gui
 ./install.sh
 ```
