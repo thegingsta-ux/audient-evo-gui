@@ -1,5 +1,7 @@
 # Audient EVO Control GUI for Linux
 
+![Audient EVO Control GUI](screenshots/evo4-gui.png)
+
 A lightweight, dark-mode desktop mixer and preamp controller for **Audient EVO 4** and **EVO 8** USB audio interfaces on Linux (tested on Zorin OS / Ubuntu).
 
 ## Features
@@ -20,3 +22,6 @@ git clone https://github.com/thegingsta-ux/audient-evo-gui.git
 cd audient-evo-gui
 ./install.sh
 ```
+
+## License
+Released under the [MIT License](LICENSE).
