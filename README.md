@@ -1,6 +1,6 @@
 # Audient EVO Control GUI for Linux
 
-![Audient EVO Control GUI](screenshots/evo4-gui.png)
+![Audient EVO Control GUI](screenshots/EVO4.png)
 
 A lightweight, dark-mode desktop mixer and preamp controller for **Audient EVO 4** and **EVO 8** USB audio interfaces on Linux (tested on Zorin OS / Ubuntu).
 
