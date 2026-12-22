@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Audient EVO Control GUI for Linux
+# Built on top of the evo_raw kernel module and EVOController backend by vanzaho
+
+# Credits & Acknowledgments
+# - **[vanzaho/audient-evo-py](https://github.com/vanzaho/audient-evo-py)** — 
+# Special thanks to **vanzaho** for reverse-engineering the Audient EVO USB protocol and creating the `evo_raw` kernel module and `EVOController` Python backend that makes this GUI possible.
 
 import sys
 import os
@@ -14,6 +20,8 @@ from evo.devices import EVO4, EVO8
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("green")
+
+APP_VERSION = "v1.0.0"
 
 # Colors matching the EVO hardware LEDs
 LED_OFF = "#2b2b2b"
@@ -73,6 +81,13 @@ class EvoControlApp(ctk.CTk):
             text=f"AUDIENT {self.spec.display_name.upper()}",
             font=("Sans", 20, "bold"),
         ).pack(side="left")
+
+        ctk.CTkLabel(
+            top_bar,
+            text=APP_VERSION,
+            font=("Sans", 11, "bold"),
+            text_color="#888888",
+        ).pack(side="left", padx=(8, 0), pady=(6, 0))
 
         led_frame = ctk.CTkFrame(top_bar, fg_color="#1a1a1a", corner_radius=20)
         led_frame.pack(side="right", padx=5)
